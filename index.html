@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10182b">
+  <title>Alfredo Games — School Game Hub</title>
+  <meta name="description" content="Alfredo Games — a community-powered school gaming hub.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">🥭</span><span>ALFREDO<span class="brand-light">GAMES</span><small>THE STUDENT ARCADE</small></span></a>
+      <nav>
+        <button class="nav-link active" data-view="home">⌂ <span>Home</span></button>
+        <button class="nav-link" data-view="games">▦ <span>All games</span></button>
+        <button class="nav-link" data-view="popular">↗ <span>Top rated</span></button>
+        <button class="nav-link" data-view="recent">✦ <span>Recently added</span></button>
+        <button class="nav-link" data-view="chat">☷ <span>Community chat</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="online-dot"></div><span id="connection-label">Connecting…</span>
+        <p>Play responsibly. Follow your school's technology rules.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-brand" data-view="home">🥭 Alfredo Games</button>
+        <div class="crumb">ALFREDO GAMES <span>/</span> <b id="page-label">HOME</b></div>
+        <div class="top-actions">
+          <button class="icon-button" id="theme-button" title="Toggle theme">◐</button>
+          <button class="profile-button" id="auth-open">Sign in</button>
+        </div>
+      </header>
+
+      <section class="hero" id="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse"></span> YOUR COMMUNITY ARCADE</div>
+          <h1>Take a break.<br><em>Play something great.</em></h1>
+          <p>Discover games, rate your favorites, and hang out with the Alfredo Games community.</p>
+          <button class="primary-button" data-view="games">Explore games <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-mango">🥭</div><div class="art-chip chip-one">✦ PLAYER PICKS</div><div class="art-chip chip-two">100+ GAMES</div></div>
+      </section>
+
+      <section class="content-section" id="home-section">
+        <div class="section-heading"><div><div class="eyebrow">PICK YOUR NEXT GAME</div><h2>Featured games</h2></div><button class="text-button" data-view="games">View all <span>→</span></button></div>
+        <div class="game-grid" id="featured-grid"></div>
+      </section>
+
+      <section class="content-section" id="games-section" hidden>
+        <div class="section-heading"><div><div class="eyebrow">THE FULL COLLECTION</div><h2>Game library</h2><p class="muted" id="game-count">Loading games…</p></div></div>
+        <div class="toolbar"><input id="search-input" type="search" placeholder="Search games…"><select id="category-filter"><option value="all">All categories</option></select><select id="sort-filter"><option value="featured">Featured</option><option value="rating">Highest rated</option><option value="name">Name A–Z</option><option value="newest">Newest first</option></select></div>
+        <div class="game-grid" id="all-grid"></div>
+      </section>
+
+      <section class="content-section" id="popular-section" hidden>
+        <div class="section-heading"><div><div class="eyebrow">COMMUNITY FAVORITES</div><h2>Top rated</h2></div></div>
+        <div class="game-grid" id="popular-grid"></div>
+      </section>
+
+      <section class="content-section" id="recent-section" hidden>
+        <div class="section-heading"><div><div class="eyebrow">FRESH FINDS</div><h2>Recently added</h2></div></div>
+        <div class="game-grid" id="recent-grid"></div>
+      </section>
+
+      <section class="content-section" id="chat-section" hidden>
+        <div class="section-heading"><div><div class="eyebrow">ALFREDO COMMUNITY</div><h2>Community chat</h2><p class="muted">Be respectful. Do not share personal information.</p></div></div>
+        <div class="chat-panel"><div id="chat-messages" class="chat-messages"><div class="empty-state">Sign in to join the conversation.</div></div><form id="chat-form" class="chat-form"><input id="chat-input" maxlength="500" placeholder="Write a message…" required><button class="primary-button">Send</button></form></div>
+      </section>
+
+      <section class="content-section" id="staff-section" hidden>
+        <div class="section-heading"><div><div class="eyebrow">CONTROL ROOM</div><h2>Staff dashboard</h2><p class="muted">Manage community members and game listings.</p></div></div>
+        <div class="admin-grid">
+          <div class="panel"><h3>Update a member</h3><form id="role-form"><label>User ID<input id="role-user-id" placeholder="Supabase user UUID" required></label><label>Role<select id="role-select"><option>member</option><option>tester</option><option>contributor</option><option>moderator</option><option>admin</option></select></label><label>Chat tag<input id="role-tag" maxlength="24" placeholder="e.g. 🧪 TESTER"></label><button class="primary-button">Save member</button></form></div>
+          <div class="panel"><h3>Add a game</h3><form id="game-form"><label>Game title<input id="new-title" required maxlength="80"></label><label>Category<input id="new-category" required maxlength="30" placeholder="Arcade"></label><label>Game URL<input id="new-url" type="url" required placeholder="https://…"></label><label>Description<input id="new-description" maxlength="180"></label><button class="primary-button">Add game</button></form></div>
+        </div>
+        <p class="muted tiny">Only administrators and the owner can access these tools. Role changes are restricted by database permissions.</p>
+      </section>
+
+      <footer><span>🥭 ALFREDO GAMES</span><span>Community-made • Play responsibly</span><button class="text-button" id="staff-link" hidden>Staff tools</button></footer>
+    </main>
+  </div>
+
+  <dialog id="auth-dialog" class="modal"><button class="modal-close" data-close="auth-dialog">×</button><div class="eyebrow">WELCOME TO THE ARCADE</div><h2 id="auth-title">Sign in</h2><p class="muted">Use an email address you control. Follow your school's account rules.</p><form id="auth-form"><label>Email<input id="auth-email" type="email" required autocomplete="email"></label><label>Password<input id="auth-password" type="password" minlength="8" required autocomplete="current-password"></label><button class="primary-button" id="auth-submit">Sign in</button></form><button class="text-button" id="auth-toggle">Need an account? Sign up</button><p class="tiny muted">Email confirmation may be required depending on the database settings.</p></dialog>
+
+  <dialog id="game-dialog" class="modal game-modal"><button class="modal-close" data-close="game-dialog">×</button><div id="game-detail"></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
